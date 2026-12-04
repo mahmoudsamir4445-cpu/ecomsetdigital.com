@@ -64,6 +64,9 @@
     .hero h1{font-size:30px}
     .hero img.mark{height:88px}
   }
+  .nav .links{display:flex;align-items:center;gap:18px}
+  .nav a.plain{color:var(--navy);text-decoration:none;font-weight:600;font-size:15px}
+  @media(max-width:680px){.nav .links{gap:12px}.nav a.cta{padding:9px 12px;font-size:14px}.nav a.plain{font-size:13px;white-space:nowrap}.nav a.cta{white-space:nowrap}.nav img{height:30px}}
 </style>
 </head>
 <body>
@@ -71,7 +74,7 @@
 <header>
   <div class="wrap nav">
     <img src="logo.png" alt="Ecomset Digital logo">
-    <a class="cta" href="contact.html">Contact us</a>
+    <div class="links"><a class="plain" href="book.html">Book a consultation</a><a class="cta" href="contact.html">Contact us</a></div>
   </div>
 </header>
 
