@@ -210,8 +210,6 @@
     if(v<=today) return 'That date is not available. Please pick a later date.';
     if(v>dateEl.max) return 'Please pick a date within the next 60 days.';
     if(BLOCKED_DATES.indexOf(v)!==-1) return 'That date is not available. Please pick another date.';
-    var dw=new Date(v+'T00:00:00Z').getUTCDay();
-    if(dw===0||dw===6) return 'We take consultations Monday to Friday. Please pick a weekday.';
     return '';
   }
   function update(){
