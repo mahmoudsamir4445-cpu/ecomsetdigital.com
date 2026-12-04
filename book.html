@@ -69,6 +69,8 @@
   .slot.on{background:var(--navy);color:#fff;border-color:var(--navy)}
   .chosen{margin-top:12px;font-size:14px;color:var(--navy);font-weight:600;min-height:20px}
   .hint{font-size:13px;color:var(--grey);margin-top:8px}
+  .picker select:disabled{background:#f1f4f6;color:#8896a4;cursor:not-allowed}
+  .picker .field{margin-bottom:8px}
   .err{display:none;color:#c0392b;font-size:14px;margin-bottom:12px;font-weight:600}
   @media(max-width:680px){.info{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}.nav .links{gap:12px}.nav a.cta{padding:9px 12px;font-size:14px}.nav a.plain{font-size:13px;white-space:nowrap}.nav a.cta{white-space:nowrap}.nav img{height:30px}}
 </style>
@@ -88,7 +90,7 @@
 <section class="hero">
   <div class="wrap">
     <h1>Book a free consultation</h1>
-    <p>Pick a day and time, tell us about your store, and we will confirm your slot by email or WhatsApp.</p>
+    <p>Pick a day and a 30-minute time slot, tell us about your store, and we will confirm your slot by email or WhatsApp.</p>
   </div>
 </section>
 
@@ -127,12 +129,22 @@
     <input type="hidden" name="preferred_time_UAE" id="ptime_h">
 
     <div class="picker">
-      <h3>1. Choose a date and time</h3>
-      <label for="date">Date</label>
-      <input type="date" id="date">
-      <div class="slots" id="slots"></div>
+      <h3>1. Choose a date and time (30-minute consultation)</h3>
+      <div class="row">
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date">
+        </div>
+        <div class="field">
+          <label for="time">Time (30-minute consultation)</label>
+          <select id="time" disabled>
+            <option value="">Pick a date first</option>
+          </select>
+        </div>
+      </div>
       <div class="chosen" id="chosen"></div>
-      <p class="hint">Times are UAE time (GST, UTC+4). This is a request. We confirm the final time with you.</p>
+      <p class="hint" id="datehint"></p>
+      <p class="hint">Every consultation is 30 minutes. Times are UAE time (GST, UTC+4). This is a request. We confirm the final time with you.</p>
     </div>
     <div class="err" id="err">Please choose a date and a time.</div>
 
@@ -175,17 +187,17 @@
 
 <script>
 (function(){
-  var dateEl=document.getElementById('date'), slotsEl=document.getElementById('slots');
-  var chosen=document.getElementById('chosen'), sel=null;
-  var times=['10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'];
+  var dateEl=document.getElementById('date'), timeEl=document.getElementById('time');
+  var chosen=document.getElementById('chosen'), hint=document.getElementById('datehint');
+  var starts=['10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'];
+  function endOf(t){var p=t.split(':');var m=parseInt(p[0],10)*60+parseInt(p[1],10)+30;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
   // ---- DATES TO BLOCK ----
   // Add dates as 'YYYY-MM-DD' inside the list, separated by commas. Example: ['2026-12-25','2026-12-31']
   // Today (UAE time) and all past dates are always blocked automatically.
   var BLOCKED_DATES = [];
   // -------------------------
   function uaeToday(){
-    var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-    return p;
+    return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   }
   function addDays(isoStr,n){
     var d=new Date(isoStr+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n);
@@ -204,24 +216,31 @@
   }
   function update(){
     document.getElementById('pdate_h').value=dateEl.value||'';
-    document.getElementById('ptime_h').value=sel||'';
-    chosen.textContent=(dateEl.value&&sel)?('Selected: '+dateEl.value+' at '+sel+' UAE time'):'';
+    document.getElementById('ptime_h').value=timeEl.value||'';
+    chosen.textContent=(dateEl.value&&timeEl.value)?('Selected: '+dateEl.value+', '+timeEl.value.replace('-',' - ')+' UAE time'):'';
   }
   function render(){
-    slotsEl.innerHTML=''; sel=null; update();
-    if(!dateEl.value) return;
-    var prob=dateProblem(dateEl.value);
-    if(prob){slotsEl.innerHTML='<p class="hint" style="grid-column:1/-1;color:#c0392b;font-weight:600">'+prob+'</p>';return;}
-    times.forEach(function(x){
-      var b=document.createElement('button'); b.type='button'; b.className='slot'; b.textContent=x;
-      b.onclick=function(){sel=x;[].forEach.call(slotsEl.children,function(c){c.classList.remove('on')});b.classList.add('on');document.getElementById('err').style.display='none';update();};
-      slotsEl.appendChild(b);
+    timeEl.innerHTML=''; hint.textContent=''; hint.style.color='';
+    var prob=dateEl.value?dateProblem(dateEl.value):'';
+    if(!dateEl.value||prob){
+      timeEl.disabled=true;
+      var o=document.createElement('option'); o.value=''; o.textContent=prob?'Not available':'Pick a date first'; timeEl.appendChild(o);
+      if(prob){hint.textContent=prob; hint.style.color='#c0392b'; hint.style.fontWeight='600';}
+      update(); return;
+    }
+    timeEl.disabled=false;
+    var ph=document.createElement('option'); ph.value=''; ph.textContent='Choose a time'; timeEl.appendChild(ph);
+    starts.forEach(function(x){
+      var o=document.createElement('option'); var r=x+' - '+endOf(x); o.value=x+'-'+endOf(x); o.textContent=r; timeEl.appendChild(o);
     });
+    update();
   }
   dateEl.addEventListener('change',render);
+  dateEl.addEventListener('input',render);
+  timeEl.addEventListener('change',function(){document.getElementById('err').style.display='none';update();});
   document.getElementById('bookform').addEventListener('submit',function(e){
     var prob=dateProblem(dateEl.value);
-    if(!prob&&!sel) prob='Please choose a date and a time.';
+    if(!prob&&!timeEl.value) prob='Please choose a date and a time.';
     if(prob){
       e.preventDefault();
       var er=document.getElementById('err'); er.textContent=prob; er.style.display='block';
@@ -231,6 +250,7 @@
   if(new URLSearchParams(location.search).get('sent')==='1'){
     var th=document.getElementById('thanks'); th.style.display='block'; th.scrollIntoView({behavior:'smooth',block:'center'});
   }
+  render();
 })();
 </script>
 
