@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a free consultation - Ecomset Digital</title>
+<meta name="description" content="Pick a day and time for a free consultation with Ecomset Digital about growing your online store.">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<style>
+  :root{
+    --navy:#0F2A43; --teal:#19C2A6; --ink:#1E293B; --grey:#5B6B7C;
+    --bg:#FFFFFF; --soft:#F4F8FA; --line:#E4EBF0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav img{height:40px;width:auto}
+  .nav a.cta{background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+  .nav a.cta:hover{background:#16395a}
+
+  .hero{background:linear-gradient(180deg,var(--soft),#fff);padding:64px 0 40px;text-align:center}
+  .hero h1{font-size:36px;line-height:1.2;color:var(--navy);max-width:680px;margin:0 auto 14px;font-weight:800;letter-spacing:-.5px}
+  .hero p{font-size:18px;color:var(--grey);max-width:600px;margin:0 auto}
+
+  .formwrap{max-width:640px;margin:0 auto;padding:16px 0 72px}
+  form{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:32px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;font-family:inherit;color:var(--ink);background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(25,194,166,.15)}
+  textarea{resize:vertical;min-height:110px}
+  .req{color:#c0392b}
+  button{width:100%;padding:15px;border:none;border-radius:10px;background:var(--teal);color:#fff;font-size:16.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  button:hover{background:#15ab91}
+  .note{text-align:center;color:var(--grey);font-size:13.5px;margin-top:14px}
+  .thanks{display:none;background:#e8f9f5;border:1px solid var(--teal);border-radius:10px;padding:16px 20px;margin-bottom:20px;color:var(--navy);font-weight:600}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0}
+
+  .direct{text-align:center;padding:0 0 64px;color:var(--grey)}
+  .direct a{color:var(--teal);font-weight:700;text-decoration:none}
+  .direct a:hover{text-decoration:underline}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--grey);font-size:14px}
+
+  @media(max-width:680px){
+    .row{grid-template-columns:1fr}
+    .hero{padding:44px 0 28px}
+    .hero h1{font-size:28px}
+    form{padding:24px 20px}
+  }
+
+  .nav .links{display:flex;align-items:center;gap:18px}
+  .nav a.plain{color:var(--navy);text-decoration:none;font-weight:600;font-size:15px}
+  .nav a.plain:hover{color:var(--teal)}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:8px 0 28px}
+  .info .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+  .info h2{font-size:20px;color:var(--navy);margin-bottom:10px}
+  .info ul,.info ol{padding-left:20px;color:var(--grey)}
+  .info li{margin-bottom:6px}
+  .picker{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+  .picker h3{font-size:15px;color:var(--navy);margin-bottom:10px}
+  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .slot{padding:10px 4px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font-weight:600;font-size:14px;text-align:center;cursor:pointer;width:auto}
+  .slot:hover{border-color:var(--teal);background:#fff}
+  .slot.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chosen{margin-top:12px;font-size:14px;color:var(--navy);font-weight:600;min-height:20px}
+  .hint{font-size:13px;color:var(--grey);margin-top:8px}
+  .err{display:none;color:#c0392b;font-size:14px;margin-bottom:12px;font-weight:600}
+  @media(max-width:680px){.info{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}.nav .links{gap:12px}.nav a.cta{padding:9px 12px;font-size:14px}.nav a.plain{font-size:13px;white-space:nowrap}.nav a.cta{white-space:nowrap}.nav img{height:30px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html"><img src="logo.png" alt="Ecomset Digital logo"></a>
+    <div class="links">
+      <a class="plain" href="book.html">Book a consultation</a>
+      <a class="cta" href="contact.html">Contact us</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Book a free consultation</h1>
+    <p>Pick a day and time, tell us about your store, and we will confirm your slot by email or WhatsApp.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="info">
+    <div class="box">
+      <h2>What we can help with</h2>
+      <ul>
+        <li>Marketing and ads on Meta, Google and more</li>
+        <li>Websites and online store setup</li>
+        <li>Social media management</li>
+        <li>Automation and integrations for your store and marketplaces</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>How it works</h2>
+      <ol>
+        <li>Choose a day and time below.</li>
+        <li>Enter your name, phone, email and store link.</li>
+        <li>We confirm the time by email or WhatsApp within one business day.</li>
+        <li>We talk through your store and your goals. No commitment.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="wrap formwrap">
+  <div class="thanks" id="thanks">Thank you. Your request is in. We will confirm your time by email or WhatsApp within one business day.</div>
+  <form id="bookform" action="https://formsubmit.co/hello@ecomsetdigital.com" method="POST">
+    <input type="hidden" name="_subject" value="New consultation booking request - ecomsetdigital.com">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://ecomsetdigital.com/book.html?sent=1">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="preferred_date" id="pdate_h">
+    <input type="hidden" name="preferred_time_UAE" id="ptime_h">
+
+    <div class="picker">
+      <h3>1. Choose a date and time</h3>
+      <label for="date">Date</label>
+      <input type="date" id="date">
+      <div class="slots" id="slots"></div>
+      <div class="chosen" id="chosen"></div>
+      <p class="hint">Times are UAE time (GST, UTC+4). This is a request. We confirm the final time with you.</p>
+    </div>
+    <div class="err" id="err">Please choose a date and a time.</div>
+
+    <h3 style="font-size:15px;color:var(--navy);margin-bottom:12px">2. Your details</h3>
+    <div class="row">
+      <div class="field">
+        <label for="name">Your name <span class="req">*</span></label>
+        <input type="text" id="name" name="name" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="phone">Phone / WhatsApp <span class="req">*</span></label>
+        <input type="tel" id="phone" name="phone" required autocomplete="tel">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="email">Email <span class="req">*</span></label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="store">Store or website link</label>
+        <input type="url" id="store" name="store_url" placeholder="https://">
+      </div>
+    </div>
+
+    <button type="submit">Request my consultation</button>
+    <p class="note">Your details go straight to our inbox. We reply within one business day.</p>
+  </form>
+</div>
+
+<div class="direct">
+  Prefer email? Write to us at <a href="mailto:hello@ecomsetdigital.com">hello@ecomsetdigital.com</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    &copy; 2026 Ecomset Digital &middot; ecomsetdigital.com &middot; Serving businesses across the GCC, remotely.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var dateEl=document.getElementById('date'), slotsEl=document.getElementById('slots');
+  var chosen=document.getElementById('chosen'), sel=null;
+  var times=['10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'];
+  // ---- DATES TO BLOCK ----
+  // Add dates as 'YYYY-MM-DD' inside the list, separated by commas. Example: ['2026-12-25','2026-12-31']
+  // Today (UAE time) and all past dates are always blocked automatically.
+  var BLOCKED_DATES = [];
+  // -------------------------
+  function uaeToday(){
+    var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    return p;
+  }
+  function addDays(isoStr,n){
+    var d=new Date(isoStr+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n);
+    return d.toISOString().slice(0,10);
+  }
+  var today=uaeToday();
+  dateEl.min=addDays(today,1); dateEl.max=addDays(today,60);
+  function dateProblem(v){
+    if(!v) return 'Please choose a date and a time.';
+    if(v<=today) return 'That date is not available. Please pick a later date.';
+    if(v>dateEl.max) return 'Please pick a date within the next 60 days.';
+    if(BLOCKED_DATES.indexOf(v)!==-1) return 'That date is not available. Please pick another date.';
+    var dw=new Date(v+'T00:00:00Z').getUTCDay();
+    if(dw===0||dw===6) return 'We take consultations Monday to Friday. Please pick a weekday.';
+    return '';
+  }
+  function update(){
+    document.getElementById('pdate_h').value=dateEl.value||'';
+    document.getElementById('ptime_h').value=sel||'';
+    chosen.textContent=(dateEl.value&&sel)?('Selected: '+dateEl.value+' at '+sel+' UAE time'):'';
+  }
+  function render(){
+    slotsEl.innerHTML=''; sel=null; update();
+    if(!dateEl.value) return;
+    var prob=dateProblem(dateEl.value);
+    if(prob){slotsEl.innerHTML='<p class="hint" style="grid-column:1/-1;color:#c0392b;font-weight:600">'+prob+'</p>';return;}
+    times.forEach(function(x){
+      var b=document.createElement('button'); b.type='button'; b.className='slot'; b.textContent=x;
+      b.onclick=function(){sel=x;[].forEach.call(slotsEl.children,function(c){c.classList.remove('on')});b.classList.add('on');document.getElementById('err').style.display='none';update();};
+      slotsEl.appendChild(b);
+    });
+  }
+  dateEl.addEventListener('change',render);
+  document.getElementById('bookform').addEventListener('submit',function(e){
+    var prob=dateProblem(dateEl.value);
+    if(!prob&&!sel) prob='Please choose a date and a time.';
+    if(prob){
+      e.preventDefault();
+      var er=document.getElementById('err'); er.textContent=prob; er.style.display='block';
+      dateEl.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  });
+  if(new URLSearchParams(location.search).get('sent')==='1'){
+    var th=document.getElementById('thanks'); th.style.display='block'; th.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+})();
+</script>
+
+</body>
+</html>
